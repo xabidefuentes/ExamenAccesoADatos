@@ -3,8 +3,7 @@
     Private urlPerfil As String = ""
 
     Private Async Sub FormCreditos_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-        ' CAMBIA "TU_USUARIO" por tu usuario de GitHub
-        Dim usuario As GitHubAPI.GitHubUser = Await GitHubAPI.ObtenerUsuario("TU_USUARIO")
+        Dim usuario As GitHubAPI.GitHubUser = Await GitHubAPI.ObtenerUsuario("xabidefuentes")
 
         If usuario IsNot Nothing Then
             lblNombre.Text = usuario.login

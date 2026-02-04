@@ -22,6 +22,7 @@ Partial Class FormCreditos
     'No lo modifique con el editor de código.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
+        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FormCreditos))
         Me.lblRepos = New System.Windows.Forms.Label()
         Me.lblNombre = New System.Windows.Forms.Label()
         Me.pbFoto = New System.Windows.Forms.PictureBox()
@@ -31,7 +32,7 @@ Partial Class FormCreditos
         'lblRepos
         '
         Me.lblRepos.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!)
-        Me.lblRepos.Location = New System.Drawing.Point(160, 339)
+        Me.lblRepos.Location = New System.Drawing.Point(29, 296)
         Me.lblRepos.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.lblRepos.Name = "lblRepos"
         Me.lblRepos.Size = New System.Drawing.Size(480, 31)
@@ -42,7 +43,7 @@ Partial Class FormCreditos
         'lblNombre
         '
         Me.lblNombre.Font = New System.Drawing.Font("Microsoft Sans Serif", 14.0!, System.Drawing.FontStyle.Bold)
-        Me.lblNombre.Location = New System.Drawing.Point(160, 290)
+        Me.lblNombre.Location = New System.Drawing.Point(29, 247)
         Me.lblNombre.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.lblNombre.Name = "lblNombre"
         Me.lblNombre.Size = New System.Drawing.Size(480, 37)
@@ -53,7 +54,7 @@ Partial Class FormCreditos
         'pbFoto
         '
         Me.pbFoto.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.pbFoto.Location = New System.Drawing.Point(300, 81)
+        Me.pbFoto.Location = New System.Drawing.Point(169, 38)
         Me.pbFoto.Margin = New System.Windows.Forms.Padding(4)
         Me.pbFoto.Name = "pbFoto"
         Me.pbFoto.Size = New System.Drawing.Size(200, 185)
@@ -65,12 +66,13 @@ Partial Class FormCreditos
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 16.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(800, 450)
+        Me.ClientSize = New System.Drawing.Size(535, 386)
         Me.Controls.Add(Me.lblRepos)
         Me.Controls.Add(Me.lblNombre)
         Me.Controls.Add(Me.pbFoto)
+        Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.Name = "FormCreditos"
-        Me.Text = "FormCreditos"
+        Me.Text = "Creditos"
         CType(Me.pbFoto, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
 

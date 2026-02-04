@@ -1,56 +1,44 @@
 ﻿Imports System.Data.SqlClient
 
 Public Class PeliculaDAO
-
-    ' Obtener todas las películas
     Public Shared Function ObtenerTodas() As List(Of PeliculaDTO)
-        Dim peliculas As New List(Of PeliculaDTO)
+        Dim lista As New List(Of PeliculaDTO)
 
-        Try
-            Using conn As SqlConnection = ConexionBD.ObtenerConexion()
-                conn.Open()
-                Dim query As String = "SELECT * FROM PELICULA"
-                Using cmd As New SqlCommand(query, conn)
-                    Using reader As SqlDataReader = cmd.ExecuteReader()
-                        While reader.Read()
-                            Dim pelicula As New PeliculaDTO With {
-                                .idPelicula = Convert.ToInt32(reader("idPelicula")),
-                                .tituloPelicula = reader("tituloPelicula").ToString(),
-                                .anioEstreno = If(IsDBNull(reader("año")), 0, Convert.ToInt32(reader("año"))),
-                                .duracion = If(IsDBNull(reader("duracion")), 0, Convert.ToInt32(reader("duracion"))),
-                                .sinopsis = If(IsDBNull(reader("sinopsis")), "", reader("sinopsis").ToString()),
-                                .imagen = If(IsDBNull(reader("imagen")), "", reader("imagen").ToString()),
-                                .entradasDisponibles = If(IsDBNull(reader("entradasDisponibles")), 0, Convert.ToInt32(reader("entradasDisponibles"))),
-                                .precio = If(IsDBNull(reader("precio")), 0D, Convert.ToDecimal(reader("precio"))),
-                                .sala = If(IsDBNull(reader("sala")), "", reader("sala").ToString())
-                            }
-                            peliculas.Add(pelicula)
-                        End While
-                    End Using
+        Using conn = ConexionBD.ObtenerConexion()
+            conn.Open()
+            Using cmd As New SqlCommand("SELECT * FROM PELICULA", conn)
+                Using reader = cmd.ExecuteReader()
+                    While reader.Read()
+                        ' Asignación directa: Si la BD tiene un NULL, esto explota.
+                        ' Pero como prometes que hay datos, esto es lo más rápido.
+                        lista.Add(New PeliculaDTO With {
+                            .idPelicula = reader("idPelicula"),
+                            .tituloPelicula = reader("tituloPelicula"),
+                            .anioEstreno = reader("año"),
+                            .duracion = reader("duracion"),
+                            .sinopsis = reader("sinopsis"),
+                            .imagen = reader("imagen"),
+                            .entradasDisponibles = reader("entradasDisponibles"),
+                            .precio = reader("precio"),
+                            .sala = reader("sala")
+                        })
+                    End While
                 End Using
             End Using
-        Catch ex As Exception
-            MessageBox.Show("Error al obtener películas: " & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
-        End Try
-
-        Return peliculas
+        End Using
+        Return lista
     End Function
 
-    ' Actualizar entradas disponibles
-    Public Shared Function ActualizarEntradas(idPelicula As Integer, nuevasCantidad As Integer) As Boolean
+    Public Shared Function ActualizarEntradas(id As Integer, cant As Integer) As Boolean
         Try
-            Using conn As SqlConnection = ConexionBD.ObtenerConexion()
+            Using conn = ConexionBD.ObtenerConexion()
                 conn.Open()
-                Dim query As String = "UPDATE PELICULA SET entradasDisponibles = @cantidad WHERE idPelicula = @id"
-                Using cmd As New SqlCommand(query, conn)
-                    cmd.Parameters.AddWithValue("@cantidad", nuevasCantidad)
-                    cmd.Parameters.AddWithValue("@id", idPelicula)
-                    cmd.ExecuteNonQuery()
-                End Using
+                Dim sql As String = $"UPDATE PELICULA SET entradasDisponibles = {cant} WHERE idPelicula = {id}"
+                Dim cmd As New SqlCommand(sql, conn)
+                cmd.ExecuteNonQuery()
             End Using
             Return True
-        Catch ex As Exception
-            MessageBox.Show("Error al actualizar entradas: " & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+        Catch
             Return False
         End Try
     End Function

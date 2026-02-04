@@ -22,6 +22,7 @@ Partial Class FormVenta
     'No lo modifique con el editor de código.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
+        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FormVenta))
         Me.btnComprar = New System.Windows.Forms.Button()
         Me.txtCantidad = New System.Windows.Forms.TextBox()
         Me.Label2 = New System.Windows.Forms.Label()
@@ -93,8 +94,9 @@ Partial Class FormVenta
         Me.Controls.Add(Me.Label2)
         Me.Controls.Add(Me.lblDisponibles)
         Me.Controls.Add(Me.Label1)
+        Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.Name = "FormVenta"
-        Me.Text = "FormVenta"
+        Me.Text = "Venta de entradas"
         Me.ResumeLayout(False)
         Me.PerformLayout()
 

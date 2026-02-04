@@ -13,16 +13,24 @@
         lblDuracion.Text = "Duración: " & pelicula.duracion.ToString() & " min"
         lblPrecio.Text = "Precio: " & pelicula.precio.ToString("0.00") & "€"
         txtSinopsis.Text = pelicula.sinopsis
+        cargarImagen(PictureBox1, pelicula.imagen)
     End Sub
 
     Private Sub btnVenderEntradas_Click(sender As Object, e As EventArgs) Handles btnVenderEntradas.Click
         Dim formVenta As New FormVenta(pelicula)
         formVenta.ShowDialog()
-        ' Cerrar este formulario y volver al principal
         Me.Close()
     End Sub
 
-    Private Sub txtSinopsis_TextChanged(sender As Object, e As EventArgs) Handles txtSinopsis.TextChanged
+    Private Sub cargarImagen(pb As PictureBox, url As String)
+        Try
+            pb.Load(url)
+        Catch ex As Exception
+            pb.Image = Nothing
+        End Try
+    End Sub
+
+    Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
 
     End Sub
 End Class

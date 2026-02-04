@@ -14,7 +14,7 @@ Public Class FormVenta
     End Sub
 
     Private Sub btnComprar_Click(sender As Object, e As EventArgs) Handles btnComprar.Click
-        ' Validar que se ingresó un número
+        ' Validar que es un número
         Dim cantidad As Integer
         If Not Integer.TryParse(txtCantidad.Text, cantidad) Then
             MessageBox.Show("Por favor, ingresa un número válido", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning)
@@ -39,10 +39,8 @@ Public Class FormVenta
             Return
         End If
 
-        ' Actualizar entradas en BD
         Dim nuevasCantidad As Integer = pelicula.entradasDisponibles - cantidad
         If PeliculaDAO.ActualizarEntradas(pelicula.idPelicula, nuevasCantidad) Then
-            ' Guardar venta en fichero
             GuardarVentaEnFichero(cantidad)
 
             MessageBox.Show($"Compra realizada exitosamente!{vbCrLf}Entradas: {cantidad}{vbCrLf}Total: {(cantidad * pelicula.precio).ToString("0.00")}€",
@@ -55,17 +53,28 @@ Public Class FormVenta
 
     Private Sub GuardarVentaEnFichero(cantidad As Integer)
         Try
-            Dim rutaFichero As String = Path.Combine(Application.StartupPath, "ventas.txt")
-            Dim contenido As String = $"Fecha: {DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss")}{vbCrLf}" &
-                                     $"Película: {pelicula.tituloPelicula}{vbCrLf}" &
-                                     $"Cantidad: {cantidad} entradas{vbCrLf}" &
-                                     $"Precio unitario: {pelicula.precio.ToString("0.00")}€{vbCrLf}" &
-                                     $"Total: {(cantidad * pelicula.precio).ToString("0.00")}€{vbCrLf}" &
-                                     $"---{vbCrLf}{vbCrLf}"
+            ' 1. Ruta exacta que pediste
+            Dim carpeta As String = "C:\Users\ottoa\Desktop\ExamenAccesoADatos\ExamenAccesoADatos\VENTAS-REGISTRADAS\"
 
+            ' 2. TRUCO DE SEGURIDAD: Si la carpeta no existe, la crea sola.
+            If Not Directory.Exists(carpeta) Then
+                Directory.CreateDirectory(carpeta)
+            End If
+
+            ' 3. Archivo final (puedes llamarlo ventas.txt o ticket.txt)
+            Dim rutaFichero As String = Path.Combine(carpeta, "ventas.txt")
+
+            ' 4. Texto a guardar
+            Dim contenido As String = $"Fecha: {DateTime.Now}{vbCrLf}" &
+                                     $"Pelicula: {pelicula.tituloPelicula}{vbCrLf}" &
+                                     $"Entradas: {cantidad} | Total: {(cantidad * pelicula.precio):0.00}€{vbCrLf}" &
+                                     $"--------------------------------{vbCrLf}"
+
+            ' 5. Escribir en el archivo
             File.AppendAllText(rutaFichero, contenido)
+
         Catch ex As Exception
-            MessageBox.Show("Error al guardar la venta: " & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            MessageBox.Show("No se pudo guardar el Ticket: " & ex.Message)
         End Try
     End Sub
 

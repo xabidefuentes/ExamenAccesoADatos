@@ -1,10 +1,9 @@
 ﻿Imports System.Data.SqlClient
-Imports System.Data
 
 Public Class ConexionBD
 
     Private Shared connectionString As String =
-    "Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=ExamenAccesoADatos;Integrated Security=True"
+    "Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=CINE;Integrated Security=True"
 
     Public Shared Function ObtenerConexion() As SqlConnection
         Return New SqlConnection(connectionString)

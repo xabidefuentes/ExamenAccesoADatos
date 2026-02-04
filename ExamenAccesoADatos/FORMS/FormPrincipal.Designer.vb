@@ -22,6 +22,7 @@ Partial Class FormPrincipal
     'No lo modifique con el editor de código.
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
+        Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FormPrincipal))
         Me.btnCreditos = New System.Windows.Forms.Button()
         Me.Panel5 = New System.Windows.Forms.Panel()
         Me.Label10 = New System.Windows.Forms.Label()
@@ -43,6 +44,7 @@ Partial Class FormPrincipal
         Me.Label2 = New System.Windows.Forms.Label()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.PictureBox1 = New System.Windows.Forms.PictureBox()
+        Me.Label11 = New System.Windows.Forms.Label()
         Me.Panel5.SuspendLayout()
         CType(Me.PictureBox5, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.Panel4.SuspendLayout()
@@ -58,7 +60,7 @@ Partial Class FormPrincipal
         'btnCreditos
         '
         Me.btnCreditos.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!)
-        Me.btnCreditos.Location = New System.Drawing.Point(9, 451)
+        Me.btnCreditos.Location = New System.Drawing.Point(8, 564)
         Me.btnCreditos.Margin = New System.Windows.Forms.Padding(4)
         Me.btnCreditos.Name = "btnCreditos"
         Me.btnCreditos.Size = New System.Drawing.Size(160, 49)
@@ -73,7 +75,7 @@ Partial Class FormPrincipal
         Me.Panel5.Controls.Add(Me.Label9)
         Me.Panel5.Controls.Add(Me.PictureBox5)
         Me.Panel5.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.Panel5.Location = New System.Drawing.Point(1182, 58)
+        Me.Panel5.Location = New System.Drawing.Point(1181, 171)
         Me.Panel5.Margin = New System.Windows.Forms.Padding(4)
         Me.Panel5.Name = "Panel5"
         Me.Panel5.Size = New System.Drawing.Size(266, 369)
@@ -117,7 +119,7 @@ Partial Class FormPrincipal
         Me.Panel4.Controls.Add(Me.Label7)
         Me.Panel4.Controls.Add(Me.PictureBox4)
         Me.Panel4.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.Panel4.Location = New System.Drawing.Point(889, 58)
+        Me.Panel4.Location = New System.Drawing.Point(888, 171)
         Me.Panel4.Margin = New System.Windows.Forms.Padding(4)
         Me.Panel4.Name = "Panel4"
         Me.Panel4.Size = New System.Drawing.Size(266, 369)
@@ -161,7 +163,7 @@ Partial Class FormPrincipal
         Me.Panel3.Controls.Add(Me.Label5)
         Me.Panel3.Controls.Add(Me.PictureBox3)
         Me.Panel3.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.Panel3.Location = New System.Drawing.Point(595, 58)
+        Me.Panel3.Location = New System.Drawing.Point(594, 171)
         Me.Panel3.Margin = New System.Windows.Forms.Padding(4)
         Me.Panel3.Name = "Panel3"
         Me.Panel3.Size = New System.Drawing.Size(266, 369)
@@ -205,7 +207,7 @@ Partial Class FormPrincipal
         Me.Panel2.Controls.Add(Me.Label3)
         Me.Panel2.Controls.Add(Me.PictureBox2)
         Me.Panel2.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.Panel2.Location = New System.Drawing.Point(302, 58)
+        Me.Panel2.Location = New System.Drawing.Point(301, 171)
         Me.Panel2.Margin = New System.Windows.Forms.Padding(4)
         Me.Panel2.Name = "Panel2"
         Me.Panel2.Size = New System.Drawing.Size(266, 369)
@@ -249,7 +251,7 @@ Partial Class FormPrincipal
         Me.Panel1.Controls.Add(Me.Label1)
         Me.Panel1.Controls.Add(Me.PictureBox1)
         Me.Panel1.Cursor = System.Windows.Forms.Cursors.Hand
-        Me.Panel1.Location = New System.Drawing.Point(9, 58)
+        Me.Panel1.Location = New System.Drawing.Point(8, 171)
         Me.Panel1.Margin = New System.Windows.Forms.Padding(4)
         Me.Panel1.Name = "Panel1"
         Me.Panel1.Size = New System.Drawing.Size(266, 369)
@@ -286,19 +288,31 @@ Partial Class FormPrincipal
         Me.PictureBox1.TabIndex = 0
         Me.PictureBox1.TabStop = False
         '
+        'Label11
+        '
+        Me.Label11.AutoSize = True
+        Me.Label11.Font = New System.Drawing.Font("Microsoft Sans Serif", 48.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label11.Location = New System.Drawing.Point(353, 31)
+        Me.Label11.Name = "Label11"
+        Me.Label11.Size = New System.Drawing.Size(762, 91)
+        Me.Label11.TabIndex = 18
+        Me.Label11.Text = "CINE DE RONTEGI"
+        '
         'FormPrincipal
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 16.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(1456, 559)
+        Me.ClientSize = New System.Drawing.Size(1456, 635)
+        Me.Controls.Add(Me.Label11)
         Me.Controls.Add(Me.btnCreditos)
         Me.Controls.Add(Me.Panel5)
         Me.Controls.Add(Me.Panel4)
         Me.Controls.Add(Me.Panel3)
         Me.Controls.Add(Me.Panel2)
         Me.Controls.Add(Me.Panel1)
+        Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
         Me.Name = "FormPrincipal"
-        Me.Text = "FormPrincipal"
+        Me.Text = "Cine De Rontegi"
         Me.Panel5.ResumeLayout(False)
         CType(Me.PictureBox5, System.ComponentModel.ISupportInitialize).EndInit()
         Me.Panel4.ResumeLayout(False)
@@ -310,6 +324,7 @@ Partial Class FormPrincipal
         Me.Panel1.ResumeLayout(False)
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
         Me.ResumeLayout(False)
+        Me.PerformLayout()
 
     End Sub
 
@@ -334,4 +349,5 @@ Partial Class FormPrincipal
     Friend WithEvents Label2 As Label
     Friend WithEvents Label1 As Label
     Friend WithEvents PictureBox1 As PictureBox
+    Friend WithEvents Label11 As Label
 End Class

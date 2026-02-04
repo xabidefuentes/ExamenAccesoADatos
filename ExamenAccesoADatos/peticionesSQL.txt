@@ -1,13 +1,13 @@
-﻿IF EXISTS (SELECT name FROM sys.databases WHERE name = 'ExamenAccesoADatos')
+﻿IF EXISTS (SELECT name FROM sys.databases WHERE name = 'CINE')
 BEGIN
-    DROP DATABASE ExamenAccesoADatos;
+    DROP DATABASE CINE;
 END
 GO
 
-CREATE DATABASE ExamenAccesoADatos;
+CREATE DATABASE CINE;
 GO
 
-USE ExamenAccesoADatos;
+USE CINE;
 GO
 
 CREATE TABLE PELICULA (

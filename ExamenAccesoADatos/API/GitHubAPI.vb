@@ -2,7 +2,6 @@
 Imports Newtonsoft.Json
 
 Public Class GitHubAPI
-    Public Shared Property JsonConvert As Object
 
     Public Class GitHubUser
         Public Property login As String
