@@ -1,0 +1,81 @@
+﻿IF EXISTS (SELECT name FROM sys.databases WHERE name = 'ExamenAccesoADatos')
+BEGIN
+    DROP DATABASE ExamenAccesoADatos;
+END
+GO
+
+CREATE DATABASE ExamenAccesoADatos;
+GO
+
+USE ExamenAccesoADatos;
+GO
+
+CREATE TABLE PELICULA (
+    idPelicula INT PRIMARY KEY IDENTITY(1,1),
+    tituloPelicula NVARCHAR(255) NOT NULL,
+    año INT,
+    duracion INT,
+    sinopsis NVARCHAR(MAX),
+    imagen NVARCHAR(500),
+    entradasDisponibles INT DEFAULT 100,
+    precio DECIMAL(5,2),
+    sala NVARCHAR(50)
+);
+GO
+
+INSERT INTO PELICULA (tituloPelicula, año, duracion, sinopsis, imagen, entradasDisponibles, precio, sala) 
+VALUES 
+(
+    'Dune: Part Two',
+    2024,
+    166,
+    'Paul Atreides se une a Chani y los Fremen mientras busca venganza contra los conspiradores que destruyeron a su familia. Enfrentándose a una elección entre el amor de su vida y el destino del universo conocido, debe evitar un futuro terrible que solo él puede prever.',
+    'https://image.tmdb.org/t/p/w500/czembW0Rk1Ke7lCJGahbOhdCuhV.jpg',
+    80,
+    9.50,
+    'Sala 1'
+),
+(
+    'Oppenheimer',
+    2023,
+    180,
+    'La historia del físico estadounidense J. Robert Oppenheimer y su papel en el desarrollo de la bomba atómica. Explora el dilema moral de la creación del arma más destructiva jamás conocida.',
+    'https://image.tmdb.org/t/p/w500/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg',
+    95,
+    10.00,
+    'Sala 2'
+),
+(
+    'The Batman',
+    2022,
+    176,
+    'Cuando un asesino se dirige a la élite de Gotham con una serie de maquinaciones sádicas, un rastro de pistas crípticas envía a Batman a una investigación en el inframundo. A medida que las pruebas comienzan a acercarse a su casa y se hace evidente la magnitud de los planes del autor, Batman debe forjar nuevas relaciones, desenmascarar al culpable y hacer justicia.',
+    'https://image.tmdb.org/t/p/w500/74xTEgt7R36Fpooo50r9T25onhq.jpg',
+    60,
+    8.50,
+    'Sala 3'
+),
+(
+    'Spider-Man: No Way Home',
+    2021,
+    148,
+    'Peter Parker es desenmascarado y ya no puede separar su vida normal de los enormes riesgos que conlleva ser un superhéroe. Cuando pide ayuda a Doctor Strange, los riesgos pasan a ser aún más peligrosos, obligándole a descubrir lo que realmente significa ser Spider-Man.',
+    'https://image.tmdb.org/t/p/w500/1g0dhYtq4irTY1GPXvft6k4YLjm.jpg',
+    100,
+    9.00,
+    'Sala 4'
+),
+(
+    'Avatar: The Way of Water',
+    2022,
+    192,
+    'Ambientada más de una década después de los acontecimientos de la primera película, "Avatar: The Way of Water" empieza a contar la historia de la familia Sully, los problemas que los persiguen, lo que tienen que hacer para mantenerse a salvo, las batallas que luchan para seguir con vida y las tragedias que sufren.',
+    'https://image.tmdb.org/t/p/w500/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg',
+    75,
+    11.00,
+    'Sala 5'
+);
+GO
+
+SELECT * FROM PELICULA;
+GO
