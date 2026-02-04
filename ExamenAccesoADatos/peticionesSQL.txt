@@ -56,7 +56,7 @@ VALUES
     'Sala 3'
 ),
 (
-    'Spider-Man: No Way Home',
+    'Spider-Man',
     2021,
     148,
     'Peter Parker es desenmascarado y ya no puede separar su vida normal de los enormes riesgos que conlleva ser un superhéroe. Cuando pide ayuda a Doctor Strange, los riesgos pasan a ser aún más peligrosos, obligándole a descubrir lo que realmente significa ser Spider-Man.',
@@ -66,7 +66,7 @@ VALUES
     'Sala 4'
 ),
 (
-    'Avatar: The Way of Water',
+    'Avatar',
     2022,
     192,
     'Ambientada más de una década después de los acontecimientos de la primera película, "Avatar: The Way of Water" empieza a contar la historia de la familia Sully, los problemas que los persiguen, lo que tienen que hacer para mantenerse a salvo, las batallas que luchan para seguir con vida y las tragedias que sufren.',

@@ -66,6 +66,7 @@ Partial Class FormCreditos
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 16.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
+        Me.BackColor = System.Drawing.Color.AntiqueWhite
         Me.ClientSize = New System.Drawing.Size(535, 386)
         Me.Controls.Add(Me.lblRepos)
         Me.Controls.Add(Me.lblNombre)

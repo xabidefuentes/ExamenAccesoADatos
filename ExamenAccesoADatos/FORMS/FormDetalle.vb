@@ -14,6 +14,8 @@
         lblPrecio.Text = "Precio: " & pelicula.precio.ToString("0.00") & "€"
         txtSinopsis.Text = pelicula.sinopsis
         cargarImagen(PictureBox1, pelicula.imagen)
+        ' Pasamos el foco al botón para que el texto de la sinopsis no se seleccione.
+        btnVenderEntradas.Select()
     End Sub
 
     Private Sub btnVenderEntradas_Click(sender As Object, e As EventArgs) Handles btnVenderEntradas.Click
@@ -28,9 +30,5 @@
         Catch ex As Exception
             pb.Image = Nothing
         End Try
-    End Sub
-
-    Private Sub PictureBox1_Click(sender As Object, e As EventArgs) Handles PictureBox1.Click
-
     End Sub
 End Class

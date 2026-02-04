@@ -32,8 +32,9 @@ Partial Class FormVenta
         '
         'btnComprar
         '
+        Me.btnComprar.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.btnComprar.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Bold)
-        Me.btnComprar.Location = New System.Drawing.Point(266, 317)
+        Me.btnComprar.Location = New System.Drawing.Point(155, 285)
         Me.btnComprar.Margin = New System.Windows.Forms.Padding(4)
         Me.btnComprar.Name = "btnComprar"
         Me.btnComprar.Size = New System.Drawing.Size(267, 62)
@@ -44,7 +45,7 @@ Partial Class FormVenta
         'txtCantidad
         '
         Me.txtCantidad.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!)
-        Me.txtCantidad.Location = New System.Drawing.Point(333, 243)
+        Me.txtCantidad.Location = New System.Drawing.Point(222, 211)
         Me.txtCantidad.Margin = New System.Windows.Forms.Padding(4)
         Me.txtCantidad.Name = "txtCantidad"
         Me.txtCantidad.Size = New System.Drawing.Size(132, 30)
@@ -54,7 +55,7 @@ Partial Class FormVenta
         'Label2
         '
         Me.Label2.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!)
-        Me.Label2.Location = New System.Drawing.Point(160, 194)
+        Me.Label2.Location = New System.Drawing.Point(49, 162)
         Me.Label2.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label2.Name = "Label2"
         Me.Label2.Size = New System.Drawing.Size(480, 25)
@@ -65,7 +66,7 @@ Partial Class FormVenta
         'lblDisponibles
         '
         Me.lblDisponibles.Font = New System.Drawing.Font("Microsoft Sans Serif", 11.0!)
-        Me.lblDisponibles.Location = New System.Drawing.Point(160, 132)
+        Me.lblDisponibles.Location = New System.Drawing.Point(49, 100)
         Me.lblDisponibles.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.lblDisponibles.Name = "lblDisponibles"
         Me.lblDisponibles.Size = New System.Drawing.Size(480, 31)
@@ -76,7 +77,7 @@ Partial Class FormVenta
         'Label1
         '
         Me.Label1.Font = New System.Drawing.Font("Microsoft Sans Serif", 14.0!, System.Drawing.FontStyle.Bold)
-        Me.Label1.Location = New System.Drawing.Point(160, 71)
+        Me.Label1.Location = New System.Drawing.Point(49, 39)
         Me.Label1.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(480, 37)
@@ -88,7 +89,8 @@ Partial Class FormVenta
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 16.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(800, 450)
+        Me.BackColor = System.Drawing.Color.AntiqueWhite
+        Me.ClientSize = New System.Drawing.Size(573, 410)
         Me.Controls.Add(Me.btnComprar)
         Me.Controls.Add(Me.txtCantidad)
         Me.Controls.Add(Me.Label2)

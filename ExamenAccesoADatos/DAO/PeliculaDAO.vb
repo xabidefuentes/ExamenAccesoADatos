@@ -9,8 +9,6 @@ Public Class PeliculaDAO
             Using cmd As New SqlCommand("SELECT * FROM PELICULA", conn)
                 Using reader = cmd.ExecuteReader()
                     While reader.Read()
-                        ' Asignación directa: Si la BD tiene un NULL, esto explota.
-                        ' Pero como prometes que hay datos, esto es lo más rápido.
                         lista.Add(New PeliculaDTO With {
                             .idPelicula = reader("idPelicula"),
                             .tituloPelicula = reader("tituloPelicula"),

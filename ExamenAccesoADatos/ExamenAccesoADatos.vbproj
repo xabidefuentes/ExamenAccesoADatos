@@ -164,9 +164,7 @@
     <None Include="App.config" />
     <None Include="packages.config" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="VENTAS-REGISTRADAS\" />
-  </ItemGroup>
+  <ItemGroup />
   <ItemGroup>
     <Content Include="ICONOS\comprar.ico" />
     <Content Include="ICONOS\cine.ico" />

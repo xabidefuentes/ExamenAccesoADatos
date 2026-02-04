@@ -52,7 +52,6 @@
         AbrirDetalle(4)
     End Sub
 
-
     Private Sub AbrirDetalle(index As Integer)
         Dim formDetalle As New FormDetalle(peliculas(index))
         formDetalle.ShowDialog()
@@ -72,7 +71,4 @@
         formCreditos.ShowDialog()
     End Sub
 
-    Private Sub Label11_Click(sender As Object, e As EventArgs) Handles Label11.Click
-
-    End Sub
 End Class

@@ -45,33 +45,25 @@ Public Class FormVenta
 
             MessageBox.Show($"Compra realizada exitosamente!{vbCrLf}Entradas: {cantidad}{vbCrLf}Total: {(cantidad * pelicula.precio).ToString("0.00")}€",
                             "Éxito", MessageBoxButtons.OK, MessageBoxIcon.Information)
-
-            ' Cerrar formulario y volver al principal
             Me.Close()
         End If
+
     End Sub
 
     Private Sub GuardarVentaEnFichero(cantidad As Integer)
         Try
-            ' 1. Ruta exacta que pediste
             Dim carpeta As String = "C:\Users\ottoa\Desktop\ExamenAccesoADatos\ExamenAccesoADatos\VENTAS-REGISTRADAS\"
 
-            ' 2. TRUCO DE SEGURIDAD: Si la carpeta no existe, la crea sola.
-            If Not Directory.Exists(carpeta) Then
-                Directory.CreateDirectory(carpeta)
-            End If
-
-            ' 3. Archivo final (puedes llamarlo ventas.txt o ticket.txt)
-            Dim rutaFichero As String = Path.Combine(carpeta, "ventas.txt")
-
-            ' 4. Texto a guardar
+            ' Generar nombre ÚNICO
+            Dim nombreArchivo As String = "Venta_" & DateTime.Now.ToString("yyyyMMdd_HHmmss") & ".txt"
+            Dim rutaCompleta As String = Path.Combine(carpeta, nombreArchivo)
             Dim contenido As String = $"Fecha: {DateTime.Now}{vbCrLf}" &
-                                     $"Pelicula: {pelicula.tituloPelicula}{vbCrLf}" &
-                                     $"Entradas: {cantidad} | Total: {(cantidad * pelicula.precio):0.00}€{vbCrLf}" &
-                                     $"--------------------------------{vbCrLf}"
+                                     $"Película: {pelicula.tituloPelicula}{vbCrLf}" &
+                                     $"Cantidad: {cantidad} entradas{vbCrLf}" &
+                                     $"Precio unitario: {pelicula.precio.ToString("0.00")}€{vbCrLf}" &
+                                     $"Total: {(cantidad * pelicula.precio).ToString("0.00")}€"
 
-            ' 5. Escribir en el archivo
-            File.AppendAllText(rutaFichero, contenido)
+            File.WriteAllText(rutaCompleta, contenido)
 
         Catch ex As Exception
             MessageBox.Show("No se pudo guardar el Ticket: " & ex.Message)

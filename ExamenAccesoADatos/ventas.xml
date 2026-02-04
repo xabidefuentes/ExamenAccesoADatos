@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Ventas>
+  <Venta>
+    <Fecha>04/02/2026 11:32:52</Fecha>
+    <Pelicula>Dune: Part Two</Pelicula>
+    <Cantidad>1</Cantidad>
+    <Total>9,50€</Total>
+  </Venta>
+</Ventas>

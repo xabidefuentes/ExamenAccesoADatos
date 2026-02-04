@@ -1,9 +1,9 @@
-﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()> _
+﻿<Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
 Partial Class FormDetalle
     Inherits System.Windows.Forms.Form
 
     'Form reemplaza a Dispose para limpiar la lista de componentes.
-    <System.Diagnostics.DebuggerNonUserCode()> _
+    <System.Diagnostics.DebuggerNonUserCode()>
     Protected Overrides Sub Dispose(ByVal disposing As Boolean)
         Try
             If disposing AndAlso components IsNot Nothing Then
@@ -20,7 +20,7 @@ Partial Class FormDetalle
     'NOTA: el Diseñador de Windows Forms necesita el siguiente procedimiento
     'Se puede modificar usando el Diseñador de Windows Forms.  
     'No lo modifique con el editor de código.
-    <System.Diagnostics.DebuggerStepThrough()> _
+    <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(FormDetalle))
         Me.btnVenderEntradas = New System.Windows.Forms.Button()
@@ -35,7 +35,8 @@ Partial Class FormDetalle
         '
         'btnVenderEntradas
         '
-        Me.btnVenderEntradas.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Bold)
+        Me.btnVenderEntradas.FlatStyle = System.Windows.Forms.FlatStyle.Flat
+        Me.btnVenderEntradas.Font = New System.Drawing.Font("Microsoft Sans Serif", 16.2!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.btnVenderEntradas.Location = New System.Drawing.Point(27, 545)
         Me.btnVenderEntradas.Margin = New System.Windows.Forms.Padding(4)
         Me.btnVenderEntradas.Name = "btnVenderEntradas"
@@ -46,7 +47,8 @@ Partial Class FormDetalle
         '
         'txtSinopsis
         '
-        Me.txtSinopsis.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!)
+        Me.txtSinopsis.BackColor = System.Drawing.Color.AntiqueWhite
+        Me.txtSinopsis.Font = New System.Drawing.Font("Microsoft Sans Serif", 13.8!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.txtSinopsis.Location = New System.Drawing.Point(29, 336)
         Me.txtSinopsis.Margin = New System.Windows.Forms.Padding(4)
         Me.txtSinopsis.Multiline = True
@@ -58,8 +60,8 @@ Partial Class FormDetalle
         '
         'lblPrecio
         '
-        Me.lblPrecio.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!)
-        Me.lblPrecio.Location = New System.Drawing.Point(40, 187)
+        Me.lblPrecio.Font = New System.Drawing.Font("Microsoft Sans Serif", 13.8!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblPrecio.Location = New System.Drawing.Point(39, 234)
         Me.lblPrecio.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.lblPrecio.Name = "lblPrecio"
         Me.lblPrecio.Size = New System.Drawing.Size(178, 25)
@@ -68,8 +70,8 @@ Partial Class FormDetalle
         '
         'lblDuracion
         '
-        Me.lblDuracion.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!)
-        Me.lblDuracion.Location = New System.Drawing.Point(40, 150)
+        Me.lblDuracion.Font = New System.Drawing.Font("Microsoft Sans Serif", 13.8!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblDuracion.Location = New System.Drawing.Point(39, 191)
         Me.lblDuracion.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.lblDuracion.Name = "lblDuracion"
         Me.lblDuracion.Size = New System.Drawing.Size(178, 25)
@@ -78,8 +80,8 @@ Partial Class FormDetalle
         '
         'lblAño
         '
-        Me.lblAño.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.0!)
-        Me.lblAño.Location = New System.Drawing.Point(40, 113)
+        Me.lblAño.Font = New System.Drawing.Font("Microsoft Sans Serif", 13.8!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblAño.Location = New System.Drawing.Point(39, 150)
         Me.lblAño.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.lblAño.Name = "lblAño"
         Me.lblAño.Size = New System.Drawing.Size(178, 25)
@@ -88,16 +90,17 @@ Partial Class FormDetalle
         '
         'lblTitulo
         '
-        Me.lblTitulo.Font = New System.Drawing.Font("Microsoft Sans Serif", 16.0!, System.Drawing.FontStyle.Bold)
-        Me.lblTitulo.Location = New System.Drawing.Point(40, 64)
+        Me.lblTitulo.Font = New System.Drawing.Font("Microsoft Sans Serif", 25.8!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.lblTitulo.Location = New System.Drawing.Point(25, 81)
         Me.lblTitulo.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
         Me.lblTitulo.Name = "lblTitulo"
-        Me.lblTitulo.Size = New System.Drawing.Size(463, 37)
+        Me.lblTitulo.Size = New System.Drawing.Size(463, 57)
         Me.lblTitulo.TabIndex = 6
         Me.lblTitulo.Text = "Título"
         '
         'PictureBox1
         '
+        Me.PictureBox1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
         Me.PictureBox1.Location = New System.Drawing.Point(532, 13)
         Me.PictureBox1.Margin = New System.Windows.Forms.Padding(4)
         Me.PictureBox1.Name = "PictureBox1"
@@ -110,6 +113,7 @@ Partial Class FormDetalle
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(8.0!, 16.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
+        Me.BackColor = System.Drawing.Color.AntiqueWhite
         Me.ClientSize = New System.Drawing.Size(800, 660)
         Me.Controls.Add(Me.PictureBox1)
         Me.Controls.Add(Me.btnVenderEntradas)
